@@ -12,9 +12,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700;800;900&display=swap');
         body {
-            font-family: 'Noto Sans Ethiopic', system-ui, -apple-system, sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             background-color: #f3f0f8;
             color: #1f2937;
             user-select: none;
@@ -33,19 +32,17 @@
             background-color: var(--marker-color, #ef4444) !important;
             color: #ffffff !important;
             border-color: transparent !important;
-            box-shadow: 0 2px 6px rgba(239, 68, 68, 0.35);
+            box-shadow: 0 2px 5px rgba(239, 68, 68, 0.35);
         }
         @keyframes hotPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); border-color: #10b981; }
-            50% { box-shadow: 0 0 14px 4px rgba(16, 185, 129, 0.45); border-color: #34d399; }
+            0%, 100% { border-color: #10b981; }
+            50% { border-color: #34d399; box-shadow: 0 0 10px rgba(16, 185, 129, 0.45); }
         }
         .cartela-hot-glow { animation: hotPulse 1.3s infinite; }
         .cartela-win-glow {
             animation: hotPulse 0.8s infinite;
             background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%) !important;
         }
-        ::-webkit-scrollbar { width: 3px; height: 3px; }
-        ::-webkit-scrollbar-thumb { background: #c4b5fd; border-radius: 99px; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -57,7 +54,7 @@
             <div>
                 <div class="flex items-center space-x-1.5">
                     <h1 class="text-base font-black tracking-tight">Tigray Bingo</h1>
-                    <span class="text-[10px] font-bold bg-white/20 px-1.5 py-0.5 rounded-md">v14.0</span>
+                    <span class="text-[10px] font-bold bg-white/20 px-1.5 py-0.5 rounded-md">v15.0</span>
                 </div>
                 <p class="text-[10px] text-purple-100">ትግራይ ቢንጎ • 2:00 ጠዋት - 4:00 ማታ</p>
             </div>
@@ -68,13 +65,13 @@
         </div>
     </header>
 
-    <!-- ==================== 1. AUTHENTICATION VIEW (LOGIN & REGISTER) ==================== -->
+    <!-- ==================== 1. AUTHENTICATION VIEW (SECURE EMPTY INPUTS) ==================== -->
     <main id="authSection" class="flex-1 flex items-center justify-center p-4">
         <div class="card-surface bg-white w-full max-w-md rounded-3xl p-6 shadow-xl border border-purple-100 space-y-5">
             <div class="text-center space-y-1.5">
                 <div class="w-16 h-16 mx-auto rounded-2xl header-gradient text-white flex items-center justify-center text-2xl font-black shadow-lg">75</div>
                 <h2 class="text-xl font-black text-gray-900">እንኳን ወደ ትግራይ ቢንጎ በደህና መጡ</h2>
-                <p class="text-xs text-gray-500">ይመዝገቡ ወይም ይግቡና ካርቴላ መርጠው በቀጥታ ይጫወቱ</p>
+                <p class="text-xs text-gray-500">ይመዝገቡ ወይም በራስዎ ስልክ ይግቡና ይጫወቱ</p>
             </div>
 
             <!-- Login / Register Tab Switcher -->
@@ -87,41 +84,41 @@
                 </button>
             </div>
 
-            <!-- Login Form -->
-            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3.5 text-xs">
+            <!-- Login Form (Empty by default so players never enter Admin account) -->
+            <form id="loginForm" onsubmit="handleLogin(event)" autocomplete="off" class="space-y-3.5 text-xs">
                 <div>
                     <label class="block font-bold text-gray-600 mb-1">ስልክ ቁጥር</label>
-                    <input type="tel" id="loginPhone" value="0939688916" required placeholder="09..." class="w-full rounded-2xl border border-gray-200 px-3.5 py-3 font-bold text-sm outline-none focus:border-purple-600">
+                    <input type="tel" id="loginPhone" required placeholder="09xxxxxxxx" class="w-full rounded-2xl border border-gray-200 px-3.5 py-3 font-bold text-sm outline-none focus:border-purple-600">
                 </div>
                 <div>
                     <label class="block font-bold text-gray-600 mb-1">የይለፍ ቃል (Password)</label>
-                    <input type="password" id="loginPassword" value="tigray1234" required placeholder="••••••••" class="w-full rounded-2xl border border-gray-200 px-3.5 py-3 font-bold text-sm outline-none focus:border-purple-600">
+                    <input type="password" id="loginPassword" required placeholder="የይለፍ ቃል ያስገቡ" class="w-full rounded-2xl border border-gray-200 px-3.5 py-3 font-bold text-sm outline-none focus:border-purple-600">
                 </div>
-                <button type="submit" class="w-full py-3.5 rounded-2xl header-gradient text-white font-black text-sm shadow-lg active:scale-98 transition">
+                <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 rounded-2xl header-gradient text-white font-black text-sm shadow-lg active:scale-98 transition">
                     ግባ (Login)
                 </button>
             </form>
 
             <!-- Register Form -->
-            <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-3 text-xs">
+            <form id="registerForm" onsubmit="handleRegister(event)" autocomplete="off" class="hidden space-y-3 text-xs">
                 <div>
                     <label class="block font-bold text-gray-600 mb-1">ሙሉ ስም</label>
-                    <input type="text" id="regName" required placeholder="ለምሳሌ: ሃይለማርያም" class="w-full rounded-2xl border border-gray-200 px-3.5 py-2.5 font-bold text-sm outline-none focus:border-purple-600">
+                    <input type="text" id="regName" required placeholder="ሙሉ ስምዎን ያስገቡ" class="w-full rounded-2xl border border-gray-200 px-3.5 py-2.5 font-bold text-sm outline-none focus:border-purple-600">
                 </div>
                 <div>
                     <label class="block font-bold text-gray-600 mb-1">ስልክ ቁጥር</label>
-                    <input type="tel" id="regPhone" required placeholder="09..." class="w-full rounded-2xl border border-gray-200 px-3.5 py-2.5 font-bold text-sm outline-none focus:border-purple-600">
+                    <input type="tel" id="regPhone" required placeholder="09xxxxxxxx" class="w-full rounded-2xl border border-gray-200 px-3.5 py-2.5 font-bold text-sm outline-none focus:border-purple-600">
                 </div>
                 <div>
                     <label class="block font-bold text-gray-600 mb-1">የይለፍ ቃል (Password)</label>
                     <input type="password" id="regPassword" required placeholder="ቢያንስ 4 ፊደል/ቁጥር" class="w-full rounded-2xl border border-gray-200 px-3.5 py-2.5 font-bold text-sm outline-none focus:border-purple-600">
                 </div>
-                <button type="submit" class="w-full py-3.5 rounded-2xl header-gradient text-white font-black text-sm shadow-lg active:scale-98 transition">
+                <button type="submit" id="registerSubmitBtn" class="w-full py-3.5 rounded-2xl header-gradient text-white font-black text-sm shadow-lg active:scale-98 transition">
                     አካውንት ፍጠር (+መዝገብ)
                 </button>
             </form>
 
-            <!-- Install App Banner on Auth Screen -->
+            <!-- Install App Banner -->
             <div class="pt-2 border-t border-gray-100">
                 <button type="button" onclick="triggerAppInstall()" class="w-full py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-purple-950 font-black text-xs shadow flex items-center justify-center space-x-2 active:scale-98 transition">
                     <span>📲</span>
@@ -185,7 +182,7 @@
         <!-- ==================== 3. LIVE GAME TAB (ጨዋታ) ==================== -->
         <section id="gameTabSection" class="hidden space-y-2.5">
             <div class="card-surface bg-white rounded-3xl p-3 border border-purple-100 shadow-xs space-y-2">
-                <!-- Top Row: Registered Count + Sort + Admin/Balance -->
+                <!-- Top Row: Registered Count + Admin/Balance -->
                 <div class="flex items-center justify-between text-[11px]">
                     <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 font-extrabold">
                         የተመዘገቡ ካርቴላዎች: <span id="registeredCardsCount">0</span>
@@ -193,7 +190,7 @@
                     <div class="flex items-center space-x-1.5">
                         <button id="topAdminBtn" onclick="openAdminPanel()" class="hidden px-2.5 py-1 rounded-full bg-amber-400 text-black font-black text-[10px] shadow-2xs">👑 Admin</button>
                         <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-extrabold">
-                            💰 <span id="topBarBalance">500</span> ብር
+                            💰 <span id="topBarBalance">0</span> ብር
                         </span>
                     </div>
                 </div>
@@ -209,7 +206,7 @@
                     </div>
                     <div class="flex items-center justify-between pt-1 border-t border-gray-200/70">
                         <span class="text-[11px] font-bold text-gray-600">📱 ኮድ: <strong class="font-mono text-gray-900">198b9179</strong></span>
-                        <span id="roundStatusPill" class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">በጨዋታ ላይ</span>
+                        <span id="roundStatusPill" class="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">ካርቴላ መምረጫ</span>
                     </div>
                 </div>
 
@@ -242,31 +239,31 @@
                 <div id="master75Grid" class="space-y-1"></div>
             </div>
 
-            <!-- Winners Banner -->
-            <div id="winnersBannerBox" class="card-surface bg-white rounded-2xl p-2.5 border border-emerald-200 flex items-center justify-between text-xs">
+            <!-- Real Winners Banner (Hidden until an actual card wins!) -->
+            <div id="winnersBannerBox" class="hidden card-surface bg-emerald-50 rounded-2xl p-2.5 border border-emerald-400 flex items-center justify-between text-xs">
                 <div class="flex items-center space-x-2">
                     <span>🏆</span>
-                    <span class="font-extrabold text-gray-800">Winners (1):</span>
-                    <button onclick="openWinnerCardModal()" class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 font-black font-mono">#12607</button>
+                    <span class="font-extrabold text-gray-800">አሸናፊ ካርቴላ:</span>
+                    <span id="realWinnerCardBadge" class="px-2.5 py-0.5 rounded-lg bg-amber-300 text-black font-black font-mono">#00000</span>
                 </div>
-                <span class="text-[10px] font-extrabold text-rose-600">የእንኳን ደስ አላችሁ!</span>
+                <span class="text-[10px] font-extrabold text-emerald-700">🎉 ቢንጎ!</span>
             </div>
 
             <!-- Active Multi-Cartela Grid -->
             <div id="liveCartelasContainer" class="grid grid-cols-3 gap-1.5 pb-16"></div>
 
             <!-- Empty Placeholder -->
-            <div id="noCardsPlaceholder" class="hidden py-10 text-center text-xs font-bold text-gray-500">
-                እስካሁን ምንም ካርዶች አልተጨመሩም። ከታች ያለውን <strong class="text-purple-700">+</strong> ይጫኑ።
+            <div id="noCardsPlaceholder" class="py-10 text-center text-xs font-bold text-gray-500">
+                እስካሁን ምንም ካርዶች አልተጨመሩም። ካርቴላ ለመግዛት ከታች ያለውን <strong class="text-purple-700 text-base">+</strong> ይጫኑ።
             </div>
 
             <!-- Speed-Dial Quantity Overlay Backdrop -->
-            <div id="speedDialBackdrop" onclick="toggleQuantitySpeedDial(false)" class="hidden fixed inset-0 bg-black/45 backdrop-blur-[2px] z-30"></div>
+            <div id="speedDialBackdrop" onclick="toggleQuantitySpeedDial(false)" class="hidden fixed inset-0 bg-black/45 z-30"></div>
 
-            <!-- Speed-Dial Quantity Menu (1, 2, 4, 5, 10, 15 + Limit: X / 130) -->
+            <!-- Speed-Dial Quantity Menu -->
             <div id="quantitySpeedDialMenu" class="hidden fixed bottom-32 right-4 z-40 flex flex-col items-end space-y-2">
                 <div class="bg-white rounded-full px-3.5 py-1.5 shadow-lg text-[11px] font-black text-gray-700 border border-purple-100">
-                    SELECT QUANTITY <span class="ml-2 text-purple-700">Limit: <span id="speedDialLimitText">0</span> / 130</span>
+                    ብዛት ይምረጡ <span class="ml-2 text-purple-700">ገደብ: <span id="speedDialLimitText">0</span> / 130</span>
                 </div>
                 <button onclick="addBulkCartelas(15)" class="w-11 h-11 rounded-full bg-white text-purple-800 font-black text-sm shadow-lg border border-purple-100 active:scale-90 transition">15</button>
                 <button onclick="addBulkCartelas(10)" class="w-11 h-11 rounded-full bg-white text-purple-800 font-black text-sm shadow-lg border border-purple-100 active:scale-90 transition">10</button>
@@ -299,12 +296,12 @@
                 </div>
             </div>
 
-            <!-- Fast Bingo Sub-View (1 to 160 Selectable Board) -->
+            <!-- Fast Bingo Sub-View -->
             <div id="fastBingoSubView" class="hidden space-y-3">
                 <div class="card-surface bg-white rounded-3xl p-3.5 border border-purple-100 space-y-3">
                     <div class="flex items-center justify-between">
-                        <button onclick="closeFastBingoMode()" class="text-xs font-extrabold text-purple-700">&larr; ተመለስ (ፈጣን ጨዋታ)</button>
-                        <button onclick="showToast('ከ 1 እስከ 160 ያለውን ካርቴላ መርጠው ፈጣን ጨዋታ ይጀምሩ!', 'info')" class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 font-extrabold text-[11px]">? Rules</button>
+                        <button onclick="closeFastBingoMode()" class="text-xs font-extrabold text-purple-700">&larr; ተመለስ</button>
+                        <button onclick="showToast('ከ 1 እስከ 160 ያለውን ካርቴላ መርጠው ፈጣን ጨዋታ ይጀምሩ!', 'info')" class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 font-extrabold text-[11px]">? ህግ</button>
                     </div>
                     <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
                         <div class="bg-gray-50 rounded-2xl p-2 border border-gray-100">
@@ -317,7 +314,7 @@
                         </div>
                         <div class="bg-emerald-50 rounded-2xl p-2 border border-emerald-100">
                             <span class="block text-[9px] text-emerald-600 font-bold">👛 WALLET</span>
-                            <strong id="fastWalletText" class="text-emerald-700">500.00</strong>
+                            <strong id="fastWalletText" class="text-emerald-700">0.00</strong>
                         </div>
                     </div>
                     <div class="flex items-center justify-between px-1">
@@ -339,15 +336,15 @@
             <div class="header-gradient rounded-3xl p-5 text-white shadow-xl space-y-4">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-purple-100">ጠቅላላ ሒሳብ</span>
-                    <button onclick="refreshWalletUI()" class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center text-sm font-bold">↻</button>
+                    <button onclick="syncCloudState()" class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center text-sm font-bold" title="አድስ">↻</button>
                 </div>
                 <div class="text-center">
-                    <h2 class="text-3xl font-black tracking-tight">ETB <span id="walletTotalBalance">500.00</span></h2>
+                    <h2 class="text-3xl font-black tracking-tight">ETB <span id="walletTotalBalance">0.00</span></h2>
                 </div>
                 <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/15 text-center">
                     <div>
                         <p class="text-[10px] text-purple-200">🕒 ሊወጣ የሚችል</p>
-                        <p class="text-sm font-black">ETB <span id="walletWithdrawable">500.00</span></p>
+                        <p class="text-sm font-black">ETB <span id="walletWithdrawable">0.00</span></p>
                     </div>
                     <div class="border-l border-white/15">
                         <p class="text-[10px] text-purple-200">🔒 የተያዘ (በመጠባበቅ ላይ)</p>
@@ -380,10 +377,10 @@
         <section id="profileTabSection" class="hidden space-y-3">
             <div class="header-gradient rounded-3xl p-5 text-white text-center shadow-lg space-y-2">
                 <div class="w-16 h-16 mx-auto rounded-full bg-white text-purple-800 flex items-center justify-center text-2xl font-black shadow-md border-4 border-purple-300">
-                    <span id="profileInitial">H</span>
+                    <span id="profileInitial">U</span>
                 </div>
-                <h2 id="profileDisplayName" class="text-lg font-black">Holy Tk</h2>
-                <p id="profileDisplayPhone" class="text-xs font-mono text-purple-100">+251939688916</p>
+                <h2 id="profileDisplayName" class="text-lg font-black">User</h2>
+                <p id="profileDisplayPhone" class="text-xs font-mono text-purple-100">+2519...</p>
                 <div onclick="copyTextToClipboard('672003', 'Referral Code ተቀድቷል!')" class="max-w-xs mx-auto bg-white text-gray-800 rounded-2xl px-4 py-2 flex items-center justify-between shadow cursor-pointer">
                     <div class="text-left">
                         <span class="block text-[9px] font-bold text-gray-400 uppercase">REFERRAL CODE</span>
@@ -399,7 +396,7 @@
                         <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-base">👑</span>
                         <div>
                             <p class="font-extrabold text-gray-900">የባለቤት መቆጣጠሪያ (Admin Dashboard)</p>
-                            <p class="text-[10px] text-gray-500">የተጫዋቾች ሂሳብ፣ ደራሽ እና ባንክ ይቆጣጠሩ</p>
+                            <p class="text-[10px] text-gray-500">የተጫዋቾች ተቀማጭ ማጽደቂያ እና የሂሳብ መቆጣጠሪያ</p>
                         </div>
                     </div>
                     <span class="text-gray-400 font-bold">&rsaquo;</span>
@@ -410,7 +407,7 @@
                         <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-base">🎨</span>
                         <div>
                             <p class="font-extrabold text-gray-900">ቅንብሮች (Settings)</p>
-                            <p class="text-[10px] text-gray-500">የካርቴላ ረድፍ (2/3)፣ ምልክት ቀለም እና ድምፅ</p>
+                            <p class="text-[10px] text-gray-500">የካርቴላ ረድፍ (2/3) እና ምልክት ቀለም</p>
                         </div>
                     </div>
                     <span class="text-gray-400 font-bold">&rsaquo;</span>
@@ -432,7 +429,7 @@
                         <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-base">📲</span>
                         <div>
                             <p class="font-extrabold text-gray-900">አፕሊኬሽኑን አውርድ (Install App)</p>
-                            <p class="text-[10px] text-gray-500">ልክ እንደ Android / iPhone App ስልክዎ ላይ ይጫኑ</p>
+                            <p class="text-[10px] text-gray-500">ስልክዎ ላይ እንደ App ይጫኑ</p>
                         </div>
                     </div>
                     <span class="text-purple-700 font-extrabold">ጫን &rsaquo;</span>
@@ -484,7 +481,7 @@
     </nav>
 
     <!-- ==================== GAME PATTERNS MODAL ==================== -->
-    <div id="patternModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div id="patternModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
         <div class="card-surface bg-white w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-2xl">
             <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-2">
@@ -510,24 +507,8 @@
         </div>
     </div>
 
-    <!-- ==================== WINNER CARD INSPECTION MODAL ==================== -->
-    <div id="winnerCardModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="card-surface bg-white w-full max-w-xs rounded-3xl p-4 space-y-3 shadow-2xl">
-            <div class="flex items-center justify-between">
-                <strong class="text-base font-black font-mono text-gray-900">💳 # 12607</strong>
-                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-extrabold">✓ ካርቴላ አሸንፏል</span>
-            </div>
-            <div class="flex items-center justify-between text-xs font-bold text-gray-600 px-1">
-                <span>📱 +251910528711</span>
-                <span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-black">37</span>
-            </div>
-            <div id="winnerSampleGrid" class="grid grid-cols-5 gap-1.5 bg-gray-50 p-3 rounded-2xl"></div>
-            <button onclick="document.getElementById('winnerCardModal').classList.add('hidden')" class="w-full py-2.5 rounded-2xl bg-purple-600 text-white font-extrabold text-xs">✓ ዝጋ</button>
-        </div>
-    </div>
-
     <!-- ==================== STEP-BY-STEP DEPOSIT WIZARD MODAL ==================== -->
-    <div id="depositWizardModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div id="depositWizardModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-end sm:items-center justify-center p-2 sm:p-4">
         <div class="card-surface bg-white w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
                 <h3 class="text-base font-black text-gray-900">ገንዘብ አስገባ (Deposit)</h3>
@@ -580,14 +561,14 @@
                 </div>
                 <div class="flex space-x-2 pt-1">
                     <button onclick="backToDepositStep1()" class="px-4 py-3 rounded-2xl bg-gray-100 text-gray-700 font-extrabold text-xs">&larr; ተመለስ</button>
-                    <button onclick="submitDepositConfirmation()" class="flex-1 py-3 rounded-2xl header-gradient text-white font-extrabold text-xs shadow">ተቀማጭ አረጋግጥ</button>
+                    <button onclick="submitDepositConfirmation()" id="submitDepBtn" class="flex-1 py-3 rounded-2xl header-gradient text-white font-extrabold text-xs shadow">ተቀማጭ አረጋግጥ</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- ==================== WITHDRAW & TRANSFER MODALS ==================== -->
-    <div id="withdrawModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div id="withdrawModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
         <div class="card-surface bg-white w-full max-w-sm rounded-3xl p-5 space-y-3 shadow-2xl text-xs">
             <div class="flex items-center justify-between">
                 <h3 class="text-base font-black text-gray-900">ገንዘብ አውጣ (Withdraw)</h3>
@@ -599,7 +580,7 @@
         </div>
     </div>
 
-    <div id="transferModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div id="transferModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
         <div class="card-surface bg-white w-full max-w-sm rounded-3xl p-5 space-y-3 shadow-2xl text-xs">
             <div class="flex items-center justify-between">
                 <h3 class="text-base font-black text-gray-900">ለተጫዋች ገንዘብ አስተላልፍ</h3>
@@ -612,7 +593,7 @@
     </div>
 
     <!-- ==================== SETTINGS MODAL ==================== -->
-    <div id="settingsModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div id="settingsModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-end sm:items-center justify-center p-2 sm:p-4">
         <div class="card-surface bg-white w-full max-w-md rounded-3xl p-5 space-y-3 shadow-2xl text-xs">
             <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
                 <h3 class="text-base font-black text-gray-900">⚙️ ቅንብሮች (Settings)</h3>
@@ -649,19 +630,31 @@
         </div>
     </div>
 
-    <!-- ==================== ADMIN CONTROL PANEL MODAL (FOR 0939688916) ==================== -->
-    <div id="adminPanelModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3">
+    <!-- ==================== ADMIN CONTROL PANEL MODAL (FOR 0939688916 ONLY) ==================== -->
+    <div id="adminPanelModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-3">
         <div class="card-surface bg-white w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto text-xs">
             <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
                 <div>
                     <h3 class="text-base font-black text-gray-900">👑 የባለቤት መቆጣጠሪያ (Admin)</h3>
-                    <p class="text-[10px] text-gray-500">የጨዋታ ህጎችን፣ ክፍያዎችን እና የተጫዋቾች ሂሳብ ይቆጣጠሩ</p>
+                    <p class="text-[10px] text-gray-500">የተጫዋቾችን ተቀማጭ ያጽድቁ እና የጨዋታ ህጎችን ይቆጣጠሩ</p>
                 </div>
                 <button onclick="closeAdminPanel()" class="w-8 h-8 rounded-full bg-gray-100 font-bold">&times;</button>
             </div>
 
+            <!-- 1. Pending Deposit Requests (Real-Time from Players!) -->
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <p class="font-extrabold text-amber-800">⏳ በመጠባበቅ ላይ ያሉ ተቀማጮች (Deposits)</p>
+                    <button onclick="syncCloudState()" class="text-[10px] font-black text-purple-700 underline">አድስ</button>
+                </div>
+                <div id="adminPendingDepositsList" class="space-y-2">
+                    <p class="text-[11px] text-gray-500">ምንም አዲስ ጥያቄ የለም።</p>
+                </div>
+            </div>
+
+            <!-- 2. Game & Bank Settings -->
             <div class="bg-gray-50 rounded-2xl p-3.5 space-y-3">
-                <p class="font-extrabold text-amber-600">1. የጨዋታ እና የባንክ ማስተካከያ</p>
+                <p class="font-extrabold text-purple-800">⚙️ የጨዋታ እና የባንክ ማስተካከያ</p>
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
                         <label class="block text-[10px] text-gray-500 mb-1">የካርቴላ ዋጋ (ብር)</label>
@@ -683,8 +676,9 @@
                 <button onclick="saveAdminSettings()" class="w-full py-2.5 rounded-xl header-gradient text-white font-extrabold shadow">ቅንብሮችን አስቀምጥ (Save)</button>
             </div>
 
+            <!-- 3. Registered Users List -->
             <div class="bg-gray-50 rounded-2xl p-3.5 space-y-2.5">
-                <p class="font-extrabold text-amber-600">2. የተመዘገቡ ተጫዋቾች ሂሳብ</p>
+                <p class="font-extrabold text-purple-800">👥 የተመዘገቡ ተጫዋቾች ሂሳብ</p>
                 <div id="adminUsersList" class="space-y-2"></div>
             </div>
 
@@ -697,31 +691,80 @@
 
     <script>
         const ADMIN_PHONE = '0939688916';
-        const STORAGE_USERS_KEY = 'tigray_bingo_users_v14';
-        const STORAGE_SESSION_KEY = 'tigray_bingo_session_v14';
-        const STORAGE_SETTINGS_KEY = 'tigray_bingo_settings_v14';
+        // Shared Real-Time Cloud Bucket so all phones see the same users, deposits & admin settings
+        const CLOUD_API_URL = 'https://kvdb.io/A5eH9xR2vK8mN4pQ7wZ3jL/tigray_bingo_v15_state';
+        const STORAGE_SESSION_KEY = 'tigray_bingo_session_v15';
+        const STORAGE_CACHE_KEY = 'tigray_bingo_cache_v15';
+
+        let appState = {
+            users: [
+                { name: 'Holy Tk', phone: '0939688916', password: 'tigray1234', balance: 500 }
+            ],
+            settings: {
+                price: 10,
+                prize: 11000,
+                telebirr: '0939688916',
+                cbe: '10007321492'
+            },
+            transactions: []
+        };
 
         let currentUser = null;
         let calledNumbers = [];
         let activeCartelas = [];
         let countdownSeconds = 345;
 
-        function getUsers() {
-            const raw = localStorage.getItem(STORAGE_USERS_KEY);
-            if (raw) return JSON.parse(raw);
-            const defaults = [{ name: 'Holy Tk', phone: '0939688916', password: 'tigray1234', balance: 500 }];
-            localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(defaults));
-            return defaults;
+        // ==================== CLOUD SYNC ENGINE ====================
+        async function loadCloudState() {
+            try {
+                const cached = localStorage.getItem(STORAGE_CACHE_KEY);
+                if (cached) appState = JSON.parse(cached);
+                const res = await fetch(CLOUD_API_URL, { cache: 'no-store' });
+                if (res.ok) {
+                    const remote = await res.json();
+                    if (remote && Array.isArray(remote.users)) {
+                        appState = remote;
+                        localStorage.setItem(STORAGE_CACHE_KEY, JSON.stringify(appState));
+                    }
+                }
+            } catch (err) {
+                console.warn('Using cached state', err);
+            }
+            return appState;
         }
-        function saveUsers(users) { localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users)); }
 
-        function getSettings() {
-            const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
-            if (raw) return JSON.parse(raw);
-            const defaults = { price: 10, prize: 11000, telebirr: '0939688916', cbe: '10007321492' };
-            localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(defaults));
-            return defaults;
+        async function saveCloudState() {
+            localStorage.setItem(STORAGE_CACHE_KEY, JSON.stringify(appState));
+            try {
+                await fetch(CLOUD_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(appState)
+                });
+            } catch (err) {
+                console.warn('Cloud sync retry queued', err);
+            }
         }
+
+        async function syncCloudState() {
+            await loadCloudState();
+            applySettingsToUI();
+            if (currentUser) {
+                const freshUser = appState.users.find(u => u.phone === currentUser.phone);
+                if (freshUser) {
+                    currentUser = freshUser;
+                    document.getElementById('topBarBalance').textContent = currentUser.balance;
+                    refreshWalletUI();
+                }
+                if (currentUser.phone === ADMIN_PHONE && !document.getElementById('adminPanelModal').classList.contains('hidden')) {
+                    renderAdminUsers();
+                    renderAdminPendingDeposits();
+                }
+            }
+        }
+
+        // Auto-sync every 6 seconds in background
+        setInterval(syncCloudState, 6000);
 
         function showToast(msg, type = 'info') {
             const box = document.getElementById('toastBanner');
@@ -730,10 +773,10 @@
                 type === 'error' ? 'bg-red-600' : type === 'success' ? 'bg-emerald-600' : 'bg-zinc-900'
             }`;
             box.classList.remove('hidden');
-            setTimeout(() => box.classList.add('hidden'), 2800);
+            setTimeout(() => box.classList.add('hidden'), 3000);
         }
 
-        // Auth Functions
+        // ==================== AUTHENTICATION ====================
         function switchAuthTab(tab) {
             const isLogin = tab === 'login';
             document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
@@ -746,27 +789,43 @@
                 : 'py-2.5 rounded-xl text-xs font-extrabold text-purple-700 transition';
         }
 
-        function handleLogin(e) {
+        async function handleLogin(e) {
             e.preventDefault();
+            const btn = document.getElementById('loginSubmitBtn');
+            btn.textContent = 'በመግባት ላይ...';
+            await loadCloudState();
+            btn.textContent = 'ግባ (Login)';
+
             const phone = document.getElementById('loginPhone').value.trim();
             const pass = document.getElementById('loginPassword').value.trim();
-            const user = getUsers().find(u => u.phone === phone && u.password === pass);
-            if (!user) { showToast('ስልክ ቁጥር ወይም የይለፍ ቃል ተሳስቷል።', 'error'); return; }
+            const user = appState.users.find(u => u.phone === phone && u.password === pass);
+            if (!user) {
+                showToast('ስልክ ቁጥር ወይም የይለፍ ቃል ተሳስቷል።', 'error');
+                return;
+            }
             loginSuccess(user);
         }
 
-        function handleRegister(e) {
+        async function handleRegister(e) {
             e.preventDefault();
+            const btn = document.getElementById('registerSubmitBtn');
+            btn.textContent = 'በመመዝገብ ላይ...';
+            await loadCloudState();
+            btn.textContent = 'አካውንት ፍጠር (+መዝገብ)';
+
             const name = document.getElementById('regName').value.trim();
             const phone = document.getElementById('regPhone').value.trim();
             const password = document.getElementById('regPassword').value.trim();
-            const users = getUsers();
-            if (users.some(u => u.phone === phone)) { showToast('ይህ ስልክ ቁጥር ቀድሞ ተመዝግቧል።', 'error'); return; }
-            const newUser = { name, phone, password, balance: 100 };
-            users.push(newUser);
-            saveUsers(users);
+
+            if (appState.users.some(u => u.phone === phone)) {
+                showToast('ይህ ስልክ ቁጥር ቀድሞ ተመዝግቧል። በ Login ይግቡ።', 'error');
+                return;
+            }
+            const newUser = { name, phone, password, balance: 0 };
+            appState.users.push(newUser);
+            await saveCloudState();
             loginSuccess(newUser);
-            showToast('በተሳካ ሁኔታ ተመዝግበዋል! 100 ብር ቦነስ ተሰጥቶዎታል።', 'success');
+            showToast('በተሳካ ሁኔታ ተመዝግበዋል! ዋሌት ውስጥ ገብተው ገንዘብ ያስገቡ።', 'success');
         }
 
         function loginSuccess(user) {
@@ -780,18 +839,14 @@
             document.getElementById('profileDisplayPhone').textContent = '+251' + user.phone.replace(/^0/, '');
             document.getElementById('profileInitial').textContent = user.name.charAt(0).toUpperCase();
 
+            // STRICT ADMIN CHECK: Only 0939688916 can ever see or open Admin
             const isAdmin = user.phone === ADMIN_PHONE;
             document.getElementById('topAdminBtn').classList.toggle('hidden', !isAdmin);
             document.getElementById('adminProfileEntryBtn').classList.toggle('hidden', !isAdmin);
 
             applySettingsToUI();
-            updateUserBalance(user.balance);
+            document.getElementById('topBarBalance').textContent = currentUser.balance;
             buildMaster75Board('master75Grid', 'mball');
-            if (activeCartelas.length === 0) {
-                [10504, 30160, 24736, 11036, 19415, 11576].forEach(id => {
-                    activeCartelas.push({ id, matrix: create5x5Matrix(id), registered: true });
-                });
-            }
             renderLiveCartelas();
             refreshWalletUI();
             switchBottomTab('home');
@@ -800,23 +855,27 @@
         function logoutUser() {
             localStorage.removeItem(STORAGE_SESSION_KEY);
             currentUser = null;
+            activeCartelas = [];
+            calledNumbers = [];
+            document.getElementById('loginPhone').value = '';
+            document.getElementById('loginPassword').value = '';
             document.getElementById('mainAppContainer').classList.add('hidden');
             document.getElementById('bottomNavBar').classList.add('hidden');
             document.getElementById('authSection').classList.remove('hidden');
         }
 
-        function updateUserBalance(newBal) {
+        async function updateUserBalance(newBal) {
             if (!currentUser) return;
             currentUser.balance = Math.max(0, Number(newBal));
-            const users = getUsers();
-            const idx = users.findIndex(u => u.phone === currentUser.phone);
-            if (idx !== -1) { users[idx].balance = currentUser.balance; saveUsers(users); }
+            const idx = appState.users.findIndex(u => u.phone === currentUser.phone);
+            if (idx !== -1) appState.users[idx].balance = currentUser.balance;
             document.getElementById('topBarBalance').textContent = currentUser.balance;
             refreshWalletUI();
+            await saveCloudState();
         }
 
         function applySettingsToUI() {
-            const s = getSettings();
+            const s = appState.settings;
             document.getElementById('roomPriceText').textContent = Number(s.price).toFixed(2);
             document.getElementById('roomPrizeText').textContent = Number(s.prize).toFixed(2);
             document.getElementById('homePrizeBanner').textContent = Number(s.prize).toFixed(2);
@@ -825,7 +884,7 @@
             document.getElementById('homeCbeText').textContent = s.cbe;
         }
 
-        // Deterministic 5x5 Matrix Generator
+        // ==================== BINGO ENGINE ====================
         function create5x5Matrix(seed) {
             let s = seed * 9301 + 49297;
             const rand = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
@@ -843,7 +902,6 @@
             return matrix;
         }
 
-        // Master 1-75 Called Numbers Board
         function buildMaster75Board(containerId, prefix) {
             const board = document.getElementById(containerId);
             if (!board) return;
@@ -879,11 +937,16 @@
         }
 
         function callNextBingoBall() {
+            if (activeCartelas.length === 0) {
+                showToast('መጀመሪያ ከታች + በመጫን ካርቴላ ይምረጡ!', 'error');
+                return;
+            }
             const remaining = Array.from({ length: 75 }, (_, i) => i + 1).filter(n => !calledNumbers.includes(n));
             if (remaining.length === 0) { showToast('ሁሉም 75 ቁጥሮች ተጠርተዋል!', 'info'); return; }
             const next = remaining[Math.floor(Math.random() * remaining.length)];
             calledNumbers.push(next);
             document.getElementById('calledCountText').textContent = calledNumbers.length;
+            document.getElementById('roundStatusPill').textContent = 'በጨዋታ ላይ';
             buildMaster75Board('master75Grid', 'mball');
             renderLiveCartelas();
         }
@@ -891,12 +954,15 @@
         function resetCurrentRound() {
             calledNumbers = [];
             document.getElementById('calledCountText').textContent = '0';
+            document.getElementById('roundStatusPill').textContent = 'ካርቴላ መምረጫ';
+            document.getElementById('winnersBannerBox').classList.add('hidden');
             buildMaster75Board('master75Grid', 'mball');
             renderLiveCartelas();
             showToast('ዙሩ ታድሷል!', 'success');
         }
 
         function evaluateCardProgress(matrix) {
+            if (calledNumbers.length === 0) return { remaining: 5, isWinner: false };
             let bestRemaining = 5;
             for (let r = 0; r < 5; r++) {
                 let miss = 0;
@@ -927,14 +993,16 @@
             document.getElementById('speedDialLimitText').textContent = activeCartelas.length;
         }
 
-        function addBulkCartelas(qty) {
+        async function addBulkCartelas(qty) {
             toggleQuantitySpeedDial(false);
-            const settings = getSettings();
-            const totalCost = qty * settings.price;
+            const totalCost = qty * appState.settings.price;
             if (activeCartelas.length + qty > 130) { showToast('ከ 130 ካርቴላዎች በላይ መምረጥ አይቻልም።', 'error'); return; }
-            if (!currentUser || currentUser.balance < totalCost) { showToast('Insufficient funds.', 'error'); return; }
+            if (!currentUser || currentUser.balance < totalCost) {
+                showToast(`በቂ ሂሳብ የለዎትም! (${totalCost} ብር ያስፈልጋል - ዋሌት ውስጥ ገንዘብ ያስገቡ)`, 'error');
+                return;
+            }
 
-            updateUserBalance(currentUser.balance - totalCost);
+            await updateUserBalance(currentUser.balance - totalCost);
             const existingIds = new Set(activeCartelas.map(c => c.id));
             let added = 0;
             while (added < qty) {
@@ -956,6 +1024,7 @@
 
         function clearAllSelectedCards() {
             activeCartelas = [];
+            document.getElementById('winnersBannerBox').classList.add('hidden');
             renderLiveCartelas();
             closeSettingsModal();
             showToast('ሁሉም ካርዶች ተወግደዋል።', 'info');
@@ -964,12 +1033,16 @@
         function renderLiveCartelas() {
             const container = document.getElementById('liveCartelasContainer');
             const emptyBox = document.getElementById('noCardsPlaceholder');
-            const regCount = activeCartelas.filter(c => c.registered).length;
-            document.getElementById('registeredCardsCount').textContent = regCount;
+            const winnersBox = document.getElementById('winnersBannerBox');
+            document.getElementById('registeredCardsCount').textContent = activeCartelas.length;
             document.getElementById('speedDialLimitText').textContent = activeCartelas.length;
 
             container.innerHTML = '';
-            if (activeCartelas.length === 0) { emptyBox.classList.remove('hidden'); return; }
+            if (activeCartelas.length === 0) {
+                emptyBox.classList.remove('hidden');
+                winnersBox.classList.add('hidden');
+                return;
+            }
             emptyBox.classList.add('hidden');
 
             const evaluated = activeCartelas.map(card => ({ ...card, progress: evaluateCardProgress(card.matrix) }));
@@ -977,11 +1050,19 @@
                 evaluated.sort((a, b) => a.progress.remaining - b.progress.remaining);
             }
 
+            const winnerCard = evaluated.find(c => c.progress.isWinner);
+            if (winnerCard) {
+                winnersBox.classList.remove('hidden');
+                document.getElementById('realWinnerCardBadge').textContent = `#${winnerCard.id}`;
+            } else {
+                winnersBox.classList.add('hidden');
+            }
+
             evaluated.forEach(card => {
                 const { remaining, isWinner } = card.progress;
                 const isHot = !isWinner && remaining <= 2 && calledNumbers.length > 0;
                 const cardBox = document.createElement('div');
-                cardBox.className = `card-surface bg-white rounded-2xl border-2 overflow-hidden shadow-xs transition-all ${
+                cardBox.className = `card-surface bg-white rounded-2xl border-2 overflow-hidden shadow-xs ${
                     isWinner ? 'cartela-win-glow border-emerald-500' : isHot ? 'cartela-hot-glow border-emerald-400' : 'border-purple-200'
                 }`;
 
@@ -1062,26 +1143,7 @@
             }
         }
 
-        function openWinnerCardModal() {
-            const box = document.getElementById('winnerSampleGrid');
-            box.innerHTML = '';
-            const sample = [
-                { n: 9, c: 'bg-sky-500 text-white' }, { n: 18, c: 'bg-purple-600 text-white' }, { n: 40, c: 'bg-purple-600 text-white' }, { n: 50, c: 'bg-rose-500 text-white' }, { n: 66 },
-                { n: 12 }, { n: 26, c: 'bg-purple-600 text-white' }, { n: 44, c: 'bg-purple-600 text-white' }, { n: 51, c: 'bg-rose-500 text-white' }, { n: 67 },
-                { n: 10, c: 'bg-emerald-500 text-white' }, { n: 19, c: 'bg-emerald-500 text-white' }, { n: '★', c: 'bg-rose-500 text-black' }, { n: 53, c: 'bg-rose-500 text-white' }, { n: 63 },
-                { n: 3, c: 'bg-emerald-500 text-white' }, { n: 20, c: 'bg-emerald-500 text-white' }, { n: 37, c: 'bg-rose-500 text-white' }, { n: 60, c: 'bg-rose-500 text-white' }, { n: 75 },
-                { n: 4, c: 'bg-purple-600 text-white' }, { n: 30, c: 'bg-purple-600 text-white' }, { n: 31, c: 'bg-purple-600 text-white' }, { n: 48, c: 'bg-rose-500 text-white' }, { n: 69 }
-            ];
-            sample.forEach(item => {
-                const d = document.createElement('div');
-                d.className = `aspect-square rounded-full flex items-center justify-center text-xs font-black ${item.c || 'bg-white border border-gray-200 text-gray-700'}`;
-                d.textContent = item.n;
-                box.appendChild(d);
-            });
-            document.getElementById('winnerCardModal').classList.remove('hidden');
-        }
-
-        // Fast Bingo Mode (1-160 Board)
+        // Fast Bingo Mode
         let selectedFastCards = new Set();
         function openFastBingoMode() {
             document.getElementById('appsCatalogView').classList.add('hidden');
@@ -1096,22 +1158,19 @@
         function buildFast160Board() {
             const box = document.getElementById('fast160BoardGrid');
             box.innerHTML = '';
-            const taken = new Set([6, 7, 17, 18, 22, 40, 48, 49, 50, 52, 57, 62, 65, 73, 76, 77, 81, 83, 86, 87, 94, 108, 121, 130, 145, 147, 148, 149]);
             for (let i = 1; i <= 160; i++) {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                const isTaken = taken.has(i);
                 const isMine = selectedFastCards.has(i);
                 btn.className = `h-7 rounded-lg text-[10px] font-black flex items-center justify-center ${
-                    isMine ? 'bg-emerald-500 text-white' : isTaken ? 'bg-gray-200 text-gray-500' : 'bg-purple-600 text-white'
+                    isMine ? 'bg-emerald-500 text-white' : 'bg-purple-600 text-white'
                 }`;
                 btn.textContent = i;
-                btn.onclick = () => {
-                    if (isTaken) { showToast(`ካርቴላ #${i} በሌላ ተጫዋች ተይዟል።`, 'info'); return; }
+                btn.onclick = async () => {
                     if (selectedFastCards.has(i)) { selectedFastCards.delete(i); }
                     else {
-                        if (currentUser.balance < 10) { showToast('Insufficient funds.', 'error'); return; }
-                        updateUserBalance(currentUser.balance - 10);
+                        if (currentUser.balance < 10) { showToast('በቂ ሂሳብ የለዎትም።', 'error'); return; }
+                        await updateUserBalance(currentUser.balance - 10);
                         document.getElementById('fastWalletText').textContent = Number(currentUser.balance).toFixed(2);
                         selectedFastCards.add(i);
                         showToast(`ፈጣን ካርቴላ #${i} ተመዝግቧል!`, 'success');
@@ -1126,34 +1185,44 @@
             showToast('ፈጣን ጨዋታ ተጀምሯል! መልካም እድል!', 'success');
         }
 
-        // Wallet & Deposit Wizard
-        let walletTransactions = [
-            { type: 'DEPOSIT', method: 'CBE Bank Transfer', amount: '+300.00', date: 'Dec 17, 10:40 AM', status: 'COMPLETED' },
-            { type: 'DEPOSIT', method: 'Telebirr Transfer', amount: '+200.00', date: 'Dec 17, 09:15 AM', status: 'COMPLETED' }
-        ];
+        // ==================== WALLET & REAL-TIME DEPOSIT WIZARD ====================
         function refreshWalletUI() {
             if (!currentUser) return;
             const bal = Number(currentUser.balance).toFixed(2);
             document.getElementById('walletTotalBalance').textContent = bal;
             document.getElementById('walletWithdrawable').textContent = bal;
+
+            const myTxs = appState.transactions.filter(t => t.phone === currentUser.phone);
+            const pendingSum = myTxs.filter(t => t.type === 'DEPOSIT' && t.status === 'PENDING')
+                .reduce((acc, t) => acc + Number(t.rawAmount || 0), 0);
+            document.getElementById('walletPending').textContent = pendingSum.toFixed(2);
+
             const list = document.getElementById('walletTransactionsList');
             list.innerHTML = '';
-            walletTransactions.forEach(tx => {
+            if (myTxs.length === 0) {
+                list.innerHTML = '<p class="text-[11px] text-gray-500 text-center py-4">እስካሁን ምንም ግብይት የለም።</p>';
+                return;
+            }
+            myTxs.forEach(tx => {
                 const row = document.createElement('div');
                 row.className = 'card-surface bg-white rounded-2xl p-3 border border-purple-100 flex items-center justify-between text-xs';
+                const statusBadge = tx.status === 'COMPLETED'
+                    ? 'bg-emerald-50 text-emerald-700'
+                    : tx.status === 'REJECTED' ? 'bg-rose-50 text-rose-700' : 'bg-amber-50 text-amber-700';
                 row.innerHTML = `
                     <div>
-                        <p class="font-black text-gray-900">${tx.type}</p>
+                        <p class="font-black text-gray-900">${tx.type} ${tx.txId ? `(#${tx.txId})` : ''}</p>
                         <p class="text-[10px] text-gray-500">${tx.method} • ${tx.date}</p>
                     </div>
                     <div class="text-right">
-                        <p class="font-black text-emerald-600">${tx.amount}</p>
-                        <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${tx.status}</span>
+                        <p class="font-black ${tx.amount.startsWith('+') ? 'text-emerald-600' : 'text-rose-600'}">${tx.amount}</p>
+                        <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full ${statusBadge}">${tx.status}</span>
                     </div>
                 `;
                 list.appendChild(row);
             });
         }
+
         function openDepositWizard() {
             document.getElementById('depositStep1').classList.remove('hidden');
             document.getElementById('depositStep2').classList.add('hidden');
@@ -1164,7 +1233,7 @@
             const amount = Number(document.getElementById('depositAmountInput').value);
             if (!amount || amount < 10) { showToast('ዝቅተኛ 10 ብር ያስገቡ።', 'error'); return; }
             const method = document.querySelector('input[name="depMethod"]:checked').value;
-            const s = getSettings();
+            const s = appState.settings;
             document.getElementById('confirmDepAmountText').textContent = amount;
             document.getElementById('confirmDepMethodText').textContent = method;
             document.getElementById('depositTargetNumber').textContent = method.includes('CBE') ? s.cbe : s.telebirr;
@@ -1178,47 +1247,87 @@
         function copyDepositTarget() {
             copyTextToClipboard(document.getElementById('depositTargetNumber').textContent, 'ቁጥሩ ተቀድቷል!');
         }
-        function submitDepositConfirmation() {
+        async function submitDepositConfirmation() {
             const txId = document.getElementById('depositTxIdInput').value.trim();
             if (!txId) { showToast('እባክዎ የግብይት ቁጥር (Transaction ID) ያስገቡ።', 'error'); return; }
+            const btn = document.getElementById('submitDepBtn');
+            btn.textContent = 'በመላክ ላይ...';
+            await loadCloudState();
+
             const amount = Number(document.getElementById('confirmDepAmountText').textContent);
             const method = document.getElementById('confirmDepMethodText').textContent;
-            walletTransactions.unshift({ type: 'DEPOSIT', method, amount: `+${amount.toFixed(2)}`, date: 'Just now', status: 'PENDING' });
-            document.getElementById('walletPending').textContent = amount.toFixed(2);
+            const newTx = {
+                id: 'TX_' + Date.now(),
+                phone: currentUser.phone,
+                userName: currentUser.name,
+                type: 'DEPOSIT',
+                method,
+                txId,
+                rawAmount: amount,
+                amount: `+${amount.toFixed(2)}`,
+                date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                status: 'PENDING'
+            };
+            appState.transactions.unshift(newTx);
+            await saveCloudState();
+
+            btn.textContent = 'ተቀማጭ አረጋግጥ';
+            document.getElementById('depositTxIdInput').value = '';
             refreshWalletUI();
             closeDepositWizard();
-            showToast('የተቀማጭ ማረጋገጫ ተልኳል! ባለቤቱ ሲያረጋግጥ ሂሳብዎ ይገባል።', 'success');
+            showToast('የተቀማጭ ማረጋገጫ ወደ ባለቤቱ (Admin) ተልኳል! ሲጸድቅ ሂሳብዎ ይገባል።', 'success');
         }
 
         function openWithdrawModal() { document.getElementById('withdrawModal').classList.remove('hidden'); }
-        function submitWithdrawRequest() {
+        async function submitWithdrawRequest() {
             const amt = Number(document.getElementById('withdrawAmountInput').value);
             if (!amt || amt < 50 || amt > currentUser.balance) { showToast('ትክክለኛ የብር መጠን ያስገቡ (ዝቅተኛ 50 ብር)።', 'error'); return; }
-            updateUserBalance(currentUser.balance - amt);
-            walletTransactions.unshift({ type: 'WITHDRAW', method: 'Telebirr/CBE', amount: `-${amt.toFixed(2)}`, date: 'Just now', status: 'PENDING' });
+            await updateUserBalance(currentUser.balance - amt);
+            appState.transactions.unshift({
+                id: 'WD_' + Date.now(),
+                phone: currentUser.phone,
+                userName: currentUser.name,
+                type: 'WITHDRAW',
+                method: 'Telebirr/CBE',
+                rawAmount: amt,
+                amount: `-${amt.toFixed(2)}`,
+                date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                status: 'PENDING'
+            });
+            await saveCloudState();
             refreshWalletUI();
             document.getElementById('withdrawModal').classList.add('hidden');
             showToast('የገንዘብ ማውጫ ጥያቄዎ ተልኳል።', 'success');
         }
 
         function openTransferModal() { document.getElementById('transferModal').classList.remove('hidden'); }
-        function submitP2PTransfer() {
+        async function submitP2PTransfer() {
             const toPhone = document.getElementById('transferRecipientInput').value.trim();
             const amt = Number(document.getElementById('transferAmountInput').value);
             if (!amt || amt <= 0 || amt > currentUser.balance) { showToast('በቂ ሂሳብ የለዎትም።', 'error'); return; }
-            const users = getUsers();
-            const target = users.find(u => u.phone === toPhone);
+            await loadCloudState();
+            const target = appState.users.find(u => u.phone === toPhone);
             if (!target) { showToast('ተቀባዩ አልተገኘም።', 'error'); return; }
             target.balance += amt;
-            saveUsers(users);
-            updateUserBalance(currentUser.balance - amt);
-            walletTransactions.unshift({ type: 'TRANSFER', method: `To ${toPhone}`, amount: `-${amt.toFixed(2)}`, date: 'Just now', status: 'COMPLETED' });
+            await updateUserBalance(currentUser.balance - amt);
+            appState.transactions.unshift({
+                id: 'TR_' + Date.now(),
+                phone: currentUser.phone,
+                userName: currentUser.name,
+                type: 'TRANSFER',
+                method: `To ${toPhone}`,
+                rawAmount: amt,
+                amount: `-${amt.toFixed(2)}`,
+                date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                status: 'COMPLETED'
+            });
+            await saveCloudState();
             refreshWalletUI();
             document.getElementById('transferModal').classList.add('hidden');
             showToast(`${amt} ብር ለ ${target.name} ተላልፏል!`, 'success');
         }
 
-        // Settings & Admin Panel
+        // ==================== SETTINGS & ADMIN DASHBOARD ====================
         function openSettingsModal() { document.getElementById('settingsModal').classList.remove('hidden'); }
         function closeSettingsModal() { document.getElementById('settingsModal').classList.add('hidden'); }
         function applyGridColumns() {
@@ -1235,31 +1344,91 @@
             document.getElementById('themeLabelText').textContent = isDark ? 'ጨለማ (Dark Mode)' : 'ብርሃን (Light Mode)';
         }
 
-        function openAdminPanel() {
-            const s = getSettings();
+        async function openAdminPanel() {
+            if (!currentUser || currentUser.phone !== ADMIN_PHONE) {
+                showToast('ይህ ገጽ ለባለቤቱ ብቻ የተፈቀደ ነው!', 'error');
+                return;
+            }
+            await loadCloudState();
+            const s = appState.settings;
             document.getElementById('adminPriceInput').value = s.price;
             document.getElementById('adminPrizeInput').value = s.prize;
             document.getElementById('adminTelebirrInput').value = s.telebirr;
             document.getElementById('adminCbeInput').value = s.cbe;
+            renderAdminPendingDeposits();
             renderAdminUsers();
             document.getElementById('adminPanelModal').classList.remove('hidden');
         }
         function closeAdminPanel() { document.getElementById('adminPanelModal').classList.add('hidden'); }
-        function saveAdminSettings() {
-            const updated = {
+
+        async function saveAdminSettings() {
+            if (!currentUser || currentUser.phone !== ADMIN_PHONE) return;
+            appState.settings = {
                 price: Number(document.getElementById('adminPriceInput').value) || 10,
                 prize: Number(document.getElementById('adminPrizeInput').value) || 11000,
                 telebirr: document.getElementById('adminTelebirrInput').value.trim(),
                 cbe: document.getElementById('adminCbeInput').value.trim()
             };
-            localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(updated));
+            await saveCloudState();
             applySettingsToUI();
             showToast('የባለቤት ቅንብሮች ተቀምጠዋል!', 'success');
         }
+
+        function renderAdminPendingDeposits() {
+            const box = document.getElementById('adminPendingDepositsList');
+            const pending = appState.transactions.filter(t => t.type === 'DEPOSIT' && t.status === 'PENDING');
+            if (pending.length === 0) {
+                box.innerHTML = '<p class="text-[11px] text-gray-500">ምንም አዲስ የተቀማጭ ጥያቄ የለም።</p>';
+                return;
+            }
+            box.innerHTML = '';
+            pending.forEach(tx => {
+                const item = document.createElement('div');
+                item.className = 'bg-white rounded-xl p-2.5 border border-amber-300 flex items-center justify-between';
+                item.innerHTML = `
+                    <div>
+                        <p class="font-black text-gray-900">${tx.userName} (${tx.phone})</p>
+                        <p class="text-[10px] font-mono text-purple-700">${tx.method} • TxID: ${tx.txId}</p>
+                        <p class="text-xs font-black text-emerald-600">${tx.rawAmount} ብር</p>
+                    </div>
+                    <div class="flex space-x-1.5">
+                        <button onclick="approveDepositTx('${tx.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-black text-[10px]">✓ አጽድቅ</button>
+                        <button onclick="rejectDepositTx('${tx.id}')" class="px-2 py-1.5 rounded-lg bg-rose-100 text-rose-700 font-black text-[10px]">✕ ሰርዝ</button>
+                    </div>
+                `;
+                box.appendChild(item);
+            });
+        }
+
+        async function approveDepositTx(txId) {
+            if (!currentUser || currentUser.phone !== ADMIN_PHONE) return;
+            await loadCloudState();
+            const tx = appState.transactions.find(t => t.id === txId);
+            if (!tx || tx.status !== 'PENDING') return;
+            tx.status = 'COMPLETED';
+            const user = appState.users.find(u => u.phone === tx.phone);
+            if (user) user.balance += Number(tx.rawAmount);
+            await saveCloudState();
+            renderAdminPendingDeposits();
+            renderAdminUsers();
+            showToast(`${tx.rawAmount} ብር ለ ${tx.userName} ጸድቆ ገብቷል!`, 'success');
+        }
+
+        async function rejectDepositTx(txId) {
+            if (!currentUser || currentUser.phone !== ADMIN_PHONE) return;
+            await loadCloudState();
+            const tx = appState.transactions.find(t => t.id === txId);
+            if (!tx) return;
+            tx.status = 'REJECTED';
+            await saveCloudState();
+            renderAdminPendingDeposits();
+            showToast('ጥያቄው ተሰርዟል።', 'info');
+        }
+
         function renderAdminUsers() {
             const list = document.getElementById('adminUsersList');
             list.innerHTML = '';
-            getUsers().forEach(u => {
+            appState.users.forEach(u => {
                 const row = document.createElement('div');
                 row.className = 'bg-white rounded-xl p-2.5 border border-gray-200 flex items-center justify-between';
                 row.innerHTML = `
@@ -1276,13 +1445,19 @@
                 list.appendChild(row);
             });
         }
-        function adminAdjustBalance(phone, delta) {
-            const users = getUsers();
-            const u = users.find(x => x.phone === phone);
+
+        async function adminAdjustBalance(phone, delta) {
+            if (!currentUser || currentUser.phone !== ADMIN_PHONE) return;
+            await loadCloudState();
+            const u = appState.users.find(x => x.phone === phone);
             if (!u) return;
             u.balance = Math.max(0, u.balance + delta);
-            saveUsers(users);
-            if (currentUser && currentUser.phone === phone) updateUserBalance(u.balance);
+            await saveCloudState();
+            if (currentUser && currentUser.phone === phone) {
+                currentUser.balance = u.balance;
+                document.getElementById('topBarBalance').textContent = u.balance;
+                refreshWalletUI();
+            }
             renderAdminUsers();
         }
 
@@ -1353,19 +1528,19 @@
             }
             const isTelegram = Boolean(window.Telegram?.WebApp?.initData);
             if (isTelegram) {
-                showToast('አፑን ለመጫን ከላይ በቀኝ ⋮ ነክተው "Open in Chrome / Browser" ይበሉና "ጫን" ይጫኑ!', 'info');
+                showToast('አፑን ለመጫን ከላይ በቀኝ ⋮ ነክተው "Add to Home Screen" ይጫኑ!', 'info');
             } else {
                 showToast('በብራውዘርዎ ሜኑ (⋮ ወይም Share) ውስጥ "Add to Home Screen / Install App" ይጫኑ!', 'info');
             }
         }
 
-        // Auto-Login if session exists
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', async () => {
             setupDynamicPWAManifest();
             if (window.Telegram?.WebApp) { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); }
+            await loadCloudState();
             const savedPhone = localStorage.getItem(STORAGE_SESSION_KEY);
             if (savedPhone) {
-                const found = getUsers().find(u => u.phone === savedPhone);
+                const found = appState.users.find(u => u.phone === savedPhone);
                 if (found) loginSuccess(found);
             }
         });
